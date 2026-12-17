@@ -55,7 +55,23 @@ schema prose in the output.
 
 ### 4. Render it
 
-Run the bundled renderer with the shell tool:
+**Default: colored images, opened automatically.** Run the image renderer
+with the shell tool. This is the main deliverable for a user who invoked
+the skill, so do it every time unless they asked for text only:
+
+```
+python3 <skill-dir>/scripts/render_image.py --data /tmp/opencode/jira-wrapped-<user>-<period>.json --out-dir /tmp/opencode/recap-images --gif --open
+```
+
+`--gif` writes an animated GIF of all slides, and `--open` launches it in
+the user's OS image viewer. Don't ask the user to run any command. If the
+run fails because Pillow is missing, run `pip install pillow` and retry.
+Then tell the user the images were opened and where they are saved. Don't
+paste the images or the recap text into the chat, since they contain real
+Jira data.
+
+**Text version (only if the user asks for it, or images fail):** run the
+text renderer:
 
 ```
 python3 <skill-dir>/scripts/render.py --data /tmp/opencode/jira-wrapped-<user>-<period>.json --auto --no-color
@@ -67,21 +83,16 @@ Always add `--no-color` for this use case: the output is about to go
 inside a markdown code fence, and raw ANSI escape codes don't render
 there — they'd show up as garbage or invisible control characters.
 
-**Important — don't leave the result sitting in the tool call.** A shell
-tool call's stdout renders as a collapsible panel that starts collapsed
-behind a disclosure arrow; the user has to click to expand it, which
-defeats a "wrapped"-style reveal. Instead, take the captured stdout and
-paste it **verbatim into your own chat reply**, wrapped in a single
-triple-backtick code block, so it's part of your visible message, e.g.:
+**Text version only:** a shell tool call's stdout renders as a collapsible
+panel that starts collapsed, so take the captured stdout and paste it
+**verbatim into your own chat reply**, wrapped in a single triple-backtick
+code block:
 
 > Here's your Jira Wrapped:
 >
 > \`\`\`
 > ...full captured stdout...
 > \`\`\`
-
-That's the deliverable the user actually sees — always do this last step,
-every time.
 
 If the user wants to *run it themselves* interactively (press Enter
 between slides, in their own terminal), give them the same command
