@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "user": "Alex Rivera",
+    "site": "example.atlassian.net",
+    "period_label": "2025",
+    "period_start": "2025-01-01",
+    "period_end": "2025-12-17"
+  },
+  "grind": {"created": 142, "resolved": 118, "open": 17, "comments": 341},
+  "projects": [
+    ["PHOENIX", 120], ["NOVA", 58], ["ATLAS", 22], ["ORION", 14],
+    ["VEGA", 9], ["LYRA", 5], ["ECHO", 3], ["DELTA", 2]
+  ],
+  "types_created": [["Bug", 52], ["Task", 40], ["Story", 30], ["Sub-task", 15], ["Epic", 3], ["Spike", 2]],
+  "types_resolved": [["Task", 44], ["Bug", 38], ["Story", 28], ["Sub-task", 8]],
+  "most_active_month": {"label": "October 2025", "created": 21, "resolved": 19, "comments": 55, "score": 230},
+  "most_active_day": {"date": "2025-10-14", "weekday": "Tuesday", "created": 5, "resolved": 4, "comments": 9, "score": 44},
+  "comments_by_dow": [["Sun", 3], ["Mon", 48], ["Tue", 61], ["Wed", 77], ["Thu", 69], ["Fri", 55], ["Sat", 2]],
+  "resolution": {
+    "avg_days": 12.4,
+    "fastest": {"key": "NOVA-204", "summary": "Hotfix broken login redirect", "days": 0},
+    "slowest": {"key": "PHOENIX-11", "summary": "Investigate flaky integration test suite", "days": 301.5}
+  },
+  "oldest_open": {"key": "ATLAS-77", "summary": "Revisit legacy caching layer before it revisits us", "project": "ATLAS", "age_days": 210},
+  "most_commented_ticket": {"key": "PHOENIX-305", "total": 88},
+  "collaborators": {
+    "top_reporters_to_me": [["Sam Okafor", 9], ["Priya Natarajan", 6], ["Liam Chen", 4]],
+    "top_assignees_from_me": [["Priya Natarajan", 7], ["Diego Fuentes", 3], ["Liam Chen", 2]]
+  }
+}

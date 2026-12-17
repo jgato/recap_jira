@@ -1,39 +1,15 @@
 # recap_jira — Jira Wrapped
 
 A Spotify-Wrapped-style, 5-page terminal recap of your year in Jira — built
-as an [OpenCode skill](https://opencode.ai/v2/docs/skills), not a static
-script. An AI agent gathers fresh data for you live via the Atlassian MCP
-(open/closed tickets, comments, top projects, issue types, timing patterns,
-and some tongue-in-cheek awards), then renders it as colorful ASCII art.
+as an [OpenCode skill](https://opencode.ai/v2/docs/skills). An AI agent
+gathers fresh data for you live via the Atlassian MCP (open/closed tickets,
+comments, top projects, issue types, timing patterns, and some
+tongue-in-cheek awards), then renders it as colorful ASCII art.
 
-```
-                      ___________________
-                     /                   \
-                    |   *  J I R A  *     |
-                    |      W R A P P E D  |
-                    |   ___________       |
-                     \__|_|_|_|_|_|_|____/
-                        |_|_|_|_|_|_|
+![Jira Wrapped demo](assets/demo.gif)
 
-                     Your Name's 2026 in Jira
-```
-
-## Why a skill, not a script
-
-The numbers are different for every person and every period, so there's
-nothing to hardcode. The skill (`.opencode/skills/jira-wrapped/`) teaches an
-agent:
-
-1. What to ask you (time range, scope, Jira site).
-2. The exact JQL + Atlassian MCP calls to compute every stat — including
-   several non-obvious gotchas (`view` filtering fields you asked for,
-   comment-list truncation, no native "commented by user" JQL clause) —
-   documented in `reference/jql-cookbook.md`.
-3. The JSON shape to assemble the results into (`reference/data-schema.json`).
-4. How to render that JSON into the final recap with `scripts/render.py`.
-
-Only `scripts/render.py` is static. Everything else is computed fresh each
-run.
+*(the data above is entirely fictional — see [`assets/`](assets/) for how
+this demo was generated)*
 
 ## The 5 pages
 
