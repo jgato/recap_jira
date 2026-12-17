@@ -25,6 +25,11 @@ Use the `question` tool if any of these aren't already clear from context:
   accountId via `lookupJiraAccountId`, but is less battle-tested.
 - **Jira site** — call `getAccessibleAtlassianResources` once; if there's
   exactly one, use it without asking. If several, ask which.
+- **Output** — ask how to show the recap, unless the user already said
+  (e.g. "gif", "images", "open it", "in chat", "text"):
+  - **Show in chat (default)** — the recap text appears in the chat window.
+  - **Render GIF and open viewer** — colored images, an animated GIF of all
+    slides, opened in the user's OS image viewer.
 
 Don't re-ask questions the user already answered earlier in the
 conversation.
@@ -55,9 +60,30 @@ schema prose in the output.
 
 ### 4. Render it
 
-**Default: colored images, opened automatically.** Run the image renderer
-with the shell tool. This is the main deliverable for a user who invoked
-the skill, so do it every time unless they asked for text only:
+Use the output chosen in step 1.
+
+**A. Show in chat (default).** Run the text renderer with the shell tool:
+
+```
+python3 <skill-dir>/scripts/render.py --data /tmp/opencode/jira-wrapped-<user>-<period>.json --auto --no-color
+```
+
+(`<skill-dir>` is this skill's base directory, shown when the skill is
+loaded.) `--auto` prints all 5 pages in one go. Always use `--no-color`
+here: raw ANSI color codes don't render inside a markdown code block.
+
+A shell tool call's stdout renders as a collapsible panel that starts
+collapsed, so take the captured stdout and paste it **verbatim into your
+own chat reply**, wrapped in a single triple-backtick code block:
+
+> Here's your Jira Wrapped:
+>
+> \`\`\`
+> ...full captured stdout...
+> \`\`\`
+
+**B. Render GIF and open viewer (option).** Run the image renderer with the
+shell tool:
 
 ```
 python3 <skill-dir>/scripts/render_image.py --data /tmp/opencode/jira-wrapped-<user>-<period>.json --out-dir /tmp/opencode/recap-images --gif --open
@@ -66,38 +92,14 @@ python3 <skill-dir>/scripts/render_image.py --data /tmp/opencode/jira-wrapped-<u
 `--gif` writes an animated GIF of all slides, and `--open` launches it in
 the user's OS image viewer. Don't ask the user to run any command. If the
 run fails because Pillow is missing, run `pip install pillow` and retry.
-Then tell the user the images were opened and where they are saved. Don't
+Then tell the user the GIF was opened and where the files are saved. Don't
 paste the images or the recap text into the chat, since they contain real
 Jira data.
 
-**Text version (only if the user asks for it, or images fail):** run the
-text renderer:
-
-```
-python3 <skill-dir>/scripts/render.py --data /tmp/opencode/jira-wrapped-<user>-<period>.json --auto --no-color
-```
-
-(`<skill-dir>` is this skill's base directory, shown when the skill is
-loaded.) `--auto` makes it print all 5 pages straight through in one shot.
-Always add `--no-color` for this use case: the output is about to go
-inside a markdown code fence, and raw ANSI escape codes don't render
-there — they'd show up as garbage or invisible control characters.
-
-**Text version only:** a shell tool call's stdout renders as a collapsible
-panel that starts collapsed, so take the captured stdout and paste it
-**verbatim into your own chat reply**, wrapped in a single triple-backtick
-code block:
-
-> Here's your Jira Wrapped:
->
-> \`\`\`
-> ...full captured stdout...
-> \`\`\`
-
-If the user wants to *run it themselves* interactively (press Enter
-between slides, in their own terminal), give them the same command
-without `--auto`/`--no-color` instead — the script auto-detects a real
-TTY and will wait for Enter and use color on its own.
+If the user wants to *run the text version themselves* interactively (press
+Enter between slides, in their own terminal), give them the `render.py`
+command without `--auto`/`--no-color`. The script auto-detects a real TTY
+there and uses color.
 
 ### 5. Offer to iterate
 

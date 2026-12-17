@@ -51,13 +51,19 @@ Run it in a real terminal for the interactive, press-Enter-between-slides
 experience; pass `--auto` to print all 5 pages straight through, or
 `--no-color` for plain text.
 
-### Colored images (default)
+### Output: chat or GIF
 
-When you invoke the skill, the agent renders the recap as colored images
-and opens an animated GIF of all slides in your OS image viewer. You don't
-need to run any command yourself.
+When you invoke the skill, it asks how to show the recap:
 
-Under the hood the agent runs `scripts/render_image.py` with `--gif --open`.
+- **Show in chat (default)** — the recap text appears in the chat window.
+- **Render GIF and open viewer** — the agent renders colored images, saves an
+  animated GIF of all slides, and opens it in your OS image viewer. You don't
+  need to run any command.
+
+You can also pick the GIF option up front by saying so in your request, e.g.
+"give me my Jira wrapped as a gif".
+
+Under the hood the GIF option runs `scripts/render_image.py` with `--gif --open`.
 You can also run it by hand:
 
 ```sh
