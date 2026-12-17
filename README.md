@@ -51,6 +51,28 @@ Run it in a real terminal for the interactive, press-Enter-between-slides
 experience; pass `--auto` to print all 5 pages straight through, or
 `--no-color` for plain text.
 
+### Colored images (optional)
+
+The chat can't show terminal colors, so the skill can also render the recap
+as colored PNG images, one per slide, plus an animated GIF. After the agent
+has written the data file, run:
+
+```sh
+python3 .opencode/skills/jira-wrapped/scripts/render_image.py \
+  --data /tmp/opencode/jira-wrapped-<user>-<period>.json \
+  --out-dir /tmp/opencode/recap-images --gif --open
+```
+
+- `--gif` writes an animated `jira-wrapped.gif` with all slides.
+- `--open` opens the result in your OS image viewer right away (the GIF if
+  `--gif` is set, otherwise the first slide).
+
+Requirements: `pip install pillow` and DejaVu Sans Mono (on Windows, the
+script uses Consolas instead).
+
+> Images contain your real Jira data. Keep the output folder out of any
+> public repository.
+
 ## License
 
 [MIT](LICENSE)
