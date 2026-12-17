@@ -1,0 +1,13 @@
+# Local test/data files — never commit real Jira data generated while
+# running or testing the skill.
+data.json
+*.local.json
+jira-wrapped-*.json
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor cruft
+.DS_Store
+*.swp

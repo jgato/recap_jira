@@ -1,0 +1,87 @@
+{
+  "_comment": "This is the exact shape render.py expects. Every field below is required unless noted. Use this as a literal template: fill in real numbers and delete this _comment key.",
+
+  "meta": {
+    "user": "Display name of the person this recap is about",
+    "site": "Jira site hostname, e.g. example.atlassian.net",
+    "period_label": "Short label shown on the title slide, e.g. 2026",
+    "period_start": "YYYY-MM-DD",
+    "period_end": "YYYY-MM-DD"
+  },
+
+  "grind": {
+    "created": "int: issues reported by the user in the period",
+    "resolved": "int: issues assigned to the user with resolutiondate in the period",
+    "open": "int: issues currently assigned to the user with statusCategory != Done (not date-bound)",
+    "comments": "int: comments authored by the user with created date in the period"
+  },
+
+  "projects": [
+    ["PROJECT_KEY", "int count, descending by count -- combine created+resolved issue counts per project"]
+  ],
+
+  "types_created": [
+    ["Bug", "int count, descending -- issuetype breakdown of the 'created' set"]
+  ],
+
+  "types_resolved": [
+    ["Task", "int count, descending -- issuetype breakdown of the 'resolved' set"]
+  ],
+
+  "most_active_month": {
+    "label": "e.g. March 2026 -- the calendar month with the highest activity score",
+    "created": "int: issues reported by the user that month",
+    "resolved": "int: issues resolved (assignee=user) that month",
+    "comments": "int: comments authored by the user that month",
+    "score": "int: created*3 + resolved*5 + comments*1 -- the winning score"
+  },
+
+  "most_active_day": {
+    "date": "YYYY-MM-DD -- the single calendar day with the highest activity score, across the whole period",
+    "weekday": "e.g. Thursday",
+    "created": "int: issues reported by the user that day",
+    "resolved": "int: issues resolved (assignee=user) that day",
+    "comments": "int: comments authored by the user that day",
+    "score": "int: created*3 + resolved*5 + comments*1 -- the winning score"
+  },
+
+  "comments_by_dow": [
+    ["Sun", 0], ["Mon", 0], ["Tue", 0], ["Wed", 0], ["Thu", 0], ["Fri", 0], ["Sat", 0],
+    "_comment: always all 7 days Sun..Sat in order, even if 0"
+  ],
+
+  "resolution": {
+    "avg_days": "float: mean (resolutiondate - created) in days over the 'resolved' set",
+    "fastest": {
+      "key": "ISSUE-123",
+      "summary": "issue summary, any length (render.py truncates for display)",
+      "days": "float: resolution time in days for this issue"
+    },
+    "slowest": {
+      "key": "ISSUE-456",
+      "summary": "issue summary",
+      "days": "float"
+    }
+  },
+
+  "oldest_open": {
+    "key": "ISSUE-789",
+    "summary": "issue summary",
+    "project": "PROJECT_KEY",
+    "age_days": "int: days between issue creation and now, for the oldest still-open issue assigned to the user"
+  },
+
+  "most_commented_ticket": {
+    "key": "ISSUE-999",
+    "total": "int: total comment count on the single most-discussed issue the user touched (assignee/reporter/watcher) in the period"
+  },
+
+  "collaborators": {
+    "top_reporters_to_me": [
+      ["Display Name", "int: how many issues this person reported that ended up assigned to the user, descending, exclude the user themself"]
+    ],
+    "top_assignees_from_me": [
+      ["Display Name", "int: how many issues the user reported that ended up assigned to this person, descending, exclude the user themself and 'Unassigned'"]
+    ]
+  }
+}
