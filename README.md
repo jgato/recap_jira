@@ -8,8 +8,10 @@ tongue-in-cheek awards), then renders it as colorful ASCII art.
 
 ![Jira Wrapped demo](assets/demo.gif)
 
-*(the data above is entirely fictional — see [`assets/`](assets/) for how
-this demo was generated)*
+*(the data above is entirely fictional)*
+
+> 💡 This is just JQL queries and templated text — no heavy reasoning
+> involved. Don't burn your tokens, use a light model ;)
 
 ## The 5 pages
 
